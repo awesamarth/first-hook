@@ -62,7 +62,7 @@ function _afterSwap(
     // We only mint points if user is buying TOKEN with ETH
     if (!swapParams.zeroForOne) return (this.afterSwap.selector, 0);
  
-    // Mint points equal to 20% of the amount of ETH they spent
+    // Mint points equal to 25% of the amount of ETH they spent
     // Since its a zeroForOne swap:
     // if amountSpecified < 0:
     //      this is an "exact input for output" swap
@@ -72,7 +72,7 @@ function _afterSwap(
     //      amount of ETH they spent is equal to BalanceDelta.amount0()
  
     uint256 ethSpendAmount = uint256(int256(-delta.amount0()));
-    uint256 pointsForSwap = ethSpendAmount / 5;
+    uint256 pointsForSwap = ethSpendAmount / 4;
  
     // Mint the points
     _assignPoints(key.toId(), hookData, pointsForSwap);

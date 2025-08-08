@@ -68,7 +68,6 @@ contract TestPointsHook is Test, Deployers, ERC1155TokenReceiver {
     );
  
     // Add some liquidity to the pool
-    uint160 sqrtPriceAtTickLower = TickMath.getSqrtPriceAtTick(-60);
     uint160 sqrtPriceAtTickUpper = TickMath.getSqrtPriceAtTick(60);
  
     uint256 ethToAdd = 0.003 ether;
@@ -76,11 +75,6 @@ contract TestPointsHook is Test, Deployers, ERC1155TokenReceiver {
         SQRT_PRICE_1_1,
         sqrtPriceAtTickUpper,
         ethToAdd
-    );
-    uint256 tokenToAdd = LiquidityAmounts.getAmount1ForLiquidity(
-        sqrtPriceAtTickLower,
-        SQRT_PRICE_1_1,
-        liquidityDelta
     );
  
     modifyLiquidityRouter.modifyLiquidity{value: ethToAdd}(
@@ -107,7 +101,7 @@ function test_swap() public {
  
     // Now we swap
     // We will swap 0.001 ether for tokens
-    // We should get 20% of 0.001 * 10**18 points
+    // We should get 30% of 0.001 * 10**18 points
     // = 2 * 10**14
     swapRouter.swap{value: 0.001 ether}(
         key,
@@ -126,7 +120,7 @@ function test_swap() public {
         address(this),
         poolIdUint
     );
-    assertEq(pointsBalanceAfterSwap - pointsBalanceOriginal, 2 * 10 ** 14);
+    assertEq(pointsBalanceAfterSwap - pointsBalanceOriginal, 25 * 10 ** 13);
 }
 
 
